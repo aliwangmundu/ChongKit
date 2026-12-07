@@ -1,12 +1,19 @@
-# Supabase's free plan pauses a project after about a week without use. This pings the Character
-# Sheet's project once a day so it never goes idle (the Capstone Project has its own, in its repo).
-# A ping that can't reach the project fails the run, so GitHub emails you if it pauses anyway.
+# Supabase's free plan pauses a project after about a week without use. This runs a real database
+# query on the Character Sheet's project twice a day so it never goes idle (the Capstone Project has
+# its own, in its repo). The query is public.keep_alive(), the one function the public key may call:
+# it only returns the time. A ping that fails fails the run, so GitHub emails you if it pauses anyway.
+# GitHub turns off scheduled workflows after 60 days without a commit, so each run also switches
+# this workflow back on, which restarts that count.
 name: Keep Supabase awake
 
 on:
   schedule:
-    - cron: '17 3 * * *' # every day, 03:17 UTC
+    - cron: '17 3 * * *'  # 03:17 UTC
+    - cron: '17 15 * * *' # 15:17 UTC (GitHub sometimes skips or delays a scheduled run)
   workflow_dispatch: {} # "Run workflow" button, for trying it by hand
+
+permissions:
+  actions: write # only to switch this workflow back on
 
 jobs:
   ping:
@@ -17,8 +24,12 @@ jobs:
           URL: https://fmkbvoukbrxjbzlexjhu.supabase.co
           KEY: sb_publishable_p327nFvW--OtzVX2W7saxA_1tEietW5 # the sheet's public key (also in character-sheet/cloud.js)
         run: |
-          code=$(curl -s -o /dev/null -w '%{http_code}' -H "apikey: $KEY" "$URL/rest/v1/character_sheets?select=id&limit=1")
-          echo "rest: $code"
-          [ "$code" != "000" ]
-          curl -sf -o /dev/null -H "apikey: $KEY" "$URL/auth/v1/health"
+          curl -sSf --retry 3 --retry-delay 20 -X POST -H "apikey: $KEY" -H "Content-Type: application/json" \
+            -d '{}' "$URL/rest/v1/rpc/keep_alive"
+          echo
 
+      - name: Keep this schedule switched on
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/keep-supabase-awake.yml/enable"

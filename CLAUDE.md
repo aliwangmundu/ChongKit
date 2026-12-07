@@ -108,7 +108,8 @@ Page numbers in code and docs are the **printed** page numbers (PDF page index =
    data only to the Supabase project); the database refuses characters over 256 KB, more than 50
    per account, and older versions over newer ones (trigger `character_sheets_keep_newer`);
    `delete_my_account()` (security definer) only ever deletes the caller; signed-in users get only
-   SELECT/INSERT/UPDATE/DELETE on `character_sheets` (no TRUNCATE etc.) and `anon` gets nothing. Tabs of the page merge each
+   SELECT/INSERT/UPDATE/DELETE on `character_sheets` (no TRUNCATE etc.) and `anon` gets nothing but
+   `keep_alive()` (returns the time; the daily ping in `.github/workflows/keep-supabase-awake.yml` calls it so the free project never pauses). Tabs of the page merge each
    other's saves (`storage` event) and share the session (refresh tokens are single-use: a tab re-reads
    `chongkit.auth` before refreshing, and a refusal caused by another tab's refresh isn't a sign-out); a
    401 refreshes and retries once before signing out; deletes made offline are queued; failed syncs retry with backoff.
