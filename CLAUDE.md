@@ -237,7 +237,7 @@ character-sheet/             → /character-sheet/
   sheet.css                  The sheet's look
   tests/sheet.test.js        node:test suite (not published)
 campfire/                    Ambience scene (three.js, pixel style) → /campfire/
-fist/                        Ambience video on repeat + looped CC0 music (index.html, desert_walk.mp4/.jpg, a_legend_will_rise.mp3) → /fist/
+fist/                        Ambience video on repeat + looped CC0 music (index.html, desert_walk.mp4/.jpg, lament_for_a_warriors_soul.mp3) → /fist/
   index.html, app.js         Page, renderer, pixel pass, loop, dragging
   scene.js                   Builds and moves the world (forest, fire, props)
   figures.js                 The traveler, wizard and samurai
