@@ -16,9 +16,15 @@
   .corner a:hover, .corner button:hover { border-color: #8fa6c4; }
   body.idle .corner { opacity: 0; }
   body.idle { cursor: none; }
-  .credit { position: fixed; right: 12px; bottom: 10px; font-size: 12px; opacity: 0.55; transition: opacity 0.6s; }
-  .credit a { color: inherit; }
-  body.idle .credit { opacity: 0; }
+  /* "Click to play music", up in the sky; it fades away once the music starts. */
+  #prompt { position: fixed; left: 50%; top: 30%; transform: translate(-50%, -50%); text-align: center; cursor: pointer;
+    text-shadow: 0 0 12px rgba(5, 7, 12, 0.9); transition: opacity 2.5s ease, filter 2.5s ease; }
+  #prompt .play { font: italic 400 26px/1.2 Georgia, "Times New Roman", serif; letter-spacing: 0.04em; color: #e6dfd2;
+    animation: breathe 3.2s ease-in-out infinite; }
+  #prompt .credit { margin-top: 10px; font-size: 12px; opacity: 0.6; }
+  #prompt .credit a { color: inherit; }
+  #prompt.gone { opacity: 0; filter: blur(6px); pointer-events: none; }
+  @keyframes breathe { 50% { opacity: 0.6; } }
 </style>
 </head>
 <body>
@@ -30,7 +36,10 @@
   <button id="sound" type="button" title="Music on or off (M)">♪ Music: off</button>
 </div>
 <audio id="music" src="lament_for_a_warriors_soul.mp3" loop preload="auto"></audio>
-<p class="credit">Music: <a href="https://opengameart.org/content/fantasy-lament-for-a-warriors-soul">“Lament for a Warrior’s Soul” by RandomMind</a> (CC0)</p>
+<div id="prompt" role="button" tabindex="0">
+  <div class="play">Click to play music</div>
+  <div class="credit"><a href="https://opengameart.org/content/fantasy-lament-for-a-warriors-soul" target="_blank" rel="noopener">“Lament for a Warrior’s Soul” by RandomMind</a> (CC0)</div>
+</div>
 <script>
   // Hide the corner buttons and cursor after 3 s without movement, like Campfire.
   let idle;
@@ -59,12 +68,21 @@
   const btn = document.getElementById('sound');
   music.volume = 0.7;
   const label = () => { btn.textContent = music.paused ? '♪ Music: off' : '♪ Music: on'; };
-  music.addEventListener('play', label);
+  const prompt = document.getElementById('prompt');
+  music.addEventListener('play', () => {
+    label();
+    if (prompt.isConnected && !prompt.classList.contains('gone')) {
+      prompt.classList.add('gone');
+      setTimeout(() => prompt.remove(), 2600);
+    }
+  });
   music.addEventListener('pause', label);
   const setMusic = want => { if (want) music.play().catch(label); else music.pause(); };
   btn.addEventListener('click', e => { e.stopPropagation(); setMusic(music.paused); });
-  addEventListener('keydown', e => { if (e.key === 'm' || e.key === 'M') setMusic(music.paused); });
-  const firstTouch = e => { if (e.target === btn) return; removeEventListener('pointerdown', firstTouch); if (music.paused) setMusic(true); };
+  addEventListener('keydown', e => {
+    if (e.key === 'm' || e.key === 'M' || (e.target === prompt && (e.key === 'Enter' || e.key === ' '))) setMusic(music.paused);
+  });
+  const firstTouch = e => { if (e.target === btn || e.target.closest('a')) return; removeEventListener('pointerdown', firstTouch); if (music.paused) setMusic(true); };
   addEventListener('pointerdown', firstTouch);
   setMusic(true);
 </script>
