@@ -194,7 +194,7 @@ export function MoreMenu() {
           </Typography>
           <Typography variant="body2">
             <Link
-              href="https://github.com/fakeplasticfilipino/ChongKit/tree/main/chong-die-src"
+              href="https://github.com/aliwangmundu/ChongKit/tree/main/chong-die-src"
               target="_blank"
               rel="noopener"
             >

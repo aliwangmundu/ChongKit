@@ -166,7 +166,7 @@ encounter gold per hero = gold per level (p.22)
 A system-agnostic health tracker for [Owlbear Rodeo](https://www.owlbear.rodeo/).
 
 **To install:** in Owlbear, open your profile → **Extensions** → **Add Extension**, paste
-`https://fakeplasticfilipino.github.io/ChongKit/chongs-tracker/manifest.json`, then turn it on in your room.
+`https://aliwangmundu.github.io/ChongKit/chongs-tracker/manifest.json`, then turn it on in your room.
 
 **Using it**
 - **Tabs** organize entries. Click **+** to add one, double-click to rename, **×** to delete. Many
@@ -248,7 +248,7 @@ the faces the roll decided). It is a modified version of
 **GPL-3.0** (source in `chong-die-src/`, changes listed in `chong-die-src/NOTICE.md`).
 
 **To install:** in Owlbear, open your profile → **Extensions** → **Add Extension**, paste
-`https://fakeplasticfilipino.github.io/ChongKit/chong-die/manifest.json`, then turn it on in your room.
+`https://aliwangmundu.github.io/ChongKit/chong-die/manifest.json`, then turn it on in your room.
 
 **Using it**
 - **Hold to roll:** every roll waits on the tray. Its dice appear (the command shows under them);

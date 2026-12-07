@@ -1,9 +1,9 @@
 {
   "name": "Chong's Tracker",
-  "version": "1.13.1",
+  "version": "1.13.2",
   "manifest_version": 1,
   "author": "ChongKit",
-  "homepage_url": "https://fakeplasticfilipino.github.io/ChongKit/chongs-tracker/",
+  "homepage_url": "https://aliwangmundu.github.io/ChongKit/chongs-tracker/",
   "icon": "/ChongKit/chongs-tracker/icon.svg",
   "description": "System-agnostic health tracker for tokens.",
   "background_url": "/ChongKit/chongs-tracker/background.html",

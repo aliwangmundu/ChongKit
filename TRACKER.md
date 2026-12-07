@@ -233,7 +233,7 @@ Owlbear Rodeo dice extension, a fork of owlbear-rodeo/dice (GPL-3.0) with a plai
 - [x] Landing page (`index.html`) with a card per tool
 - [x] Shared stylesheet `assets/css/nimble.css`
 - [x] `_config.yml` keeps the PDF, tests and notes off the public site
-- [x] Pages is on (https://fakeplasticfilipino.github.io/ChongKit/)
+- [x] Pages is on (https://aliwangmundu.github.io/ChongKit/)
 
 ## Other tools (future)
 - 💡 Skill challenge runner (p.15): on hold. Checked the guide: p.15 is advice only (no numbers); the one mechanic is the p.72 example ("starting DC is 10 and increases by 1 for each check"). No success/failure counts or difficulty table, so a tool would mostly be invented rules
