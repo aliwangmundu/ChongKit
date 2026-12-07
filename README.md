@@ -10,6 +10,7 @@ Tools for our Nimble 5e table. All rules and numbers come from the **Nimble 5e v
 | [Chong Die](chong-die/) | ✅ v4 | Owlbear Rodeo 3D dice with a plain-words command line, saved rolls in a panel beside the tray. Fork of Owlbear Rodeo Dice (GPL-3.0). |
 | [Character Sheet](character-sheet/) | ✅ v4 | A character sheet in the browser: HP, small boxes, wounds, stats with save pips, skills, and tabs of note boxes (three lists and a free notepad); a Characters menu of cards; saves locally. |
 | [Campfire](campfire/) | ✅ v1 | Ambience for a screen at the table: the party around a campfire in a forest at night, pixel style, animated with three.js. |
+| [Fist](fist/) | ✅ v1 | Ambience for a screen at the table: a lone traveler walking across moonlit desert dunes, a short video on repeat. |
 | [Combat Generator](combat-generator/) | ✅ v2 | Builds an encounter for your party, with generic or named bestiary monsters: HP, armor, damage, Save DC, and the expected gold reward. |
 
 See [TRACKER.md](TRACKER.md) for what's done and what's next.
